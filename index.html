@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LuxeDrive – Premium Chauffeur Services</title>
+  <link rel="preconnect" href__="https://fonts.googleapis.com" />
+  <link rel="preconnect" href__="https://fonts.gstatic.com" crossorigin />
+  <link href__="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E4C76B;
+      --gold-dark: #9A7A2E;
+      --bg: #0d0d0d;
+      --card: #141414;
+      --border: rgba(255,255,255,0.08);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: #f2f2f2; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0d0d0d; }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 2.5rem; }
+    @media(max-width:768px){ .container{ padding: 0 1.5rem; } }
+    .font-display { font-family: 'Playfair Display', Georgia, serif; }
+    .section-label { color: var(--gold); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.75rem; display: block; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; color: #fff; margin-bottom: 1rem; }
+    .section-subtitle { color: #888; font-size: 1rem; line-height: 1.7; max-width: 560px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 4rem; }
+
+    .btn-gold { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.875rem 1.75rem; border-radius: 9999px; background: var(--gold); color: #000; font-weight: 600; font-size: 0.875rem; text-decoration: none; border: none; cursor: pointer; transition: background 0.3s, transform 0.2s; font-family: 'Inter', sans-serif; }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .btn-outline { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.875rem 1.75rem; border-radius: 9999px; background: transparent; color: #fff; font-weight: 600; font-size: 0.875rem; text-decoration: none; border: 1.5px solid rgba(255,255,255,0.3); cursor: pointer; transition: border-color 0.3s, color 0.3s; font-family: 'Inter', sans-serif; }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .fade-in-left { opacity: 0; transform: translateX(-30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .fade-in-left.visible { opacity: 1; transform: translateX(0); }
+    .fade-in-right { opacity: 0; transform: translateX(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .fade-in-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* ── NAVBAR ── */
+    #navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 100; transition: background 0.5s, box-shadow 0.5s; }
+    #navbar.scrolled { background: rgba(0,0,0,0.96); backdrop-filter: blur(12px); box-shadow: 0 4px 30px rgba(0,0,0,0.5); }
+    .nav-inner { max-width: 1280px; margin: 0 auto; padding: 0 2.5rem; height: 80px; display: flex; align-items: center; justify-content: space-between; }
+    @media(max-width:768px){ .nav-inner{ padding: 0 1.5rem; } }
+    .logo { font-size: 1.25rem; font-weight: 700; text-decoration: none; }
+    .logo span:first-child { color: #fff; }
+    .logo span:last-child { color: var(--gold); }
+    .nav-links { display: flex; align-items: center; gap: 2rem; }
+    @media(max-width:1023px){ .nav-links{ display: none; } }
+    .nav-links button { background: none; border: none; color: #ccc; font-size: 0.875rem; cursor: pointer; transition: color 0.2s; font-family: 'Inter', sans-serif; }
+    .nav-links button:hover { color: #fff; }
+    .nav-cta { display: flex; align-items: center; gap: 1rem; }
+    .nav-quote { padding: 0.625rem 1.25rem; border-radius: 9999px; background: var(--gold); color: #000; font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: background 0.3s; }
+    .nav-quote:hover { background: var(--gold-light); }
+    @media(max-width:1023px){ .nav-quote{ display: none; } }
+    .hamburger { display: none; background: none; border: none; color: #fff; cursor: pointer; padding: 4px; }
+    @media(max-width:1023px){ .hamburger{ display: block; } }
+    #mobile-menu { display: none; background: rgba(0,0,0,0.98); backdrop-filter: blur(12px); border-top: 1px solid rgba(255,255,255,0.1); padding: 1.5rem; }
+    #mobile-menu.open { display: block; }
+    #mobile-menu button { display: block; width: 100%; text-align: left; background: none; border: none; color: #ccc; font-size: 0.875rem; padding: 0.5rem 0; cursor: pointer; margin-bottom: 0.5rem; font-family: 'Inter', sans-serif; }
+    #mobile-menu button:hover { color: #fff; }
+    #mobile-menu .mobile-cta { display: block; text-align: center; margin-top: 0.5rem; padding: 0.75rem 1.25rem; border-radius: 9999px; background: var(--gold); color: #000; font-weight: 600; font-size: 0.875rem; text-decoration: none; }
+
+    /* ── HERO ── */
+    #hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; }
+    .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .hero-overlay-lr { position: absolute; inset: 0; background: linear-gradient(to right, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.3) 100%); }
+    .hero-overlay-tb { position: absolute; inset: 0; background: linear-gradient(to top, #000 0%, transparent 40%, rgba(0,0,0,0.5) 100%); }
+    .hero-content { position: relative; flex: 1; display: flex; align-items: center; }
+    .hero-content .container { padding-top: 7rem; padding-bottom: 4rem; }
+    .hero-text { max-width: 560px; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border-radius: 9999px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); backdrop-filter: blur(4px); margin-bottom: 2rem; animation: fadeUp 0.6s ease both; }
+    .hero-badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{ opacity:1; transform:scale(1); } 50%{ opacity:0.5; transform:scale(0.85); } }
+    .hero-badge span:last-child { font-size: 0.75rem; color: #ccc; letter-spacing: 0.08em; }
+    .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 7vw, 4.5rem); font-weight: 700; line-height: 1.1; color: #fff; margin-bottom: 1.5rem; animation: fadeUp 0.8s 0.2s ease both; }
+    .hero-title .italic-gold { color: var(--gold); font-style: italic; }
+    .hero-desc { color: #ccc; font-size: 1rem; line-height: 1.8; max-width: 440px; margin-bottom: 2.5rem; animation: fadeUp 0.8s 0.4s ease both; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 1rem; animation: fadeUp 0.8s 0.6s ease both; }
+    .hero-stats { position: relative; border-top: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.6); backdrop-filter: blur(8px); }
+    .hero-stats .container { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .stats-row { display: flex; flex-wrap: wrap; gap: 2.5rem; }
+    .stat-value { font-size: clamp(1.5rem, 3vw, 1.875rem); font-weight: 700; color: var(--gold); }
+    .stat-label { color: #888; font-size: 0.875rem; margin-top: 2px; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ── SERVICES ── */
+    #services { padding: 6rem 0; background: var(--bg); }
+    @media(min-width:768px){ #services{ padding: 8rem 0; } }
+    .services-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media(min-width:640px){ .services-grid{ grid-template-columns: repeat(2,1fr); } }
+    @media(min-width:1024px){ .services-grid{ grid-template-columns: repeat(3,1fr); } }
+    .service-card { padding: 2rem; background: var(--card); border: 1px solid var(--border); border-radius: 0.5rem; transition: border-color 0.4s, transform 0.3s; cursor: default; }
+    .service-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-4px); }
+    .service-icon { width: 56px; height: 56px; border-radius: 50%; background: rgba(201,168,76,0.1); display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; transition: background 0.3s; }
+    .service-card:hover .service-icon { background: rgba(201,168,76,0.2); }
+    .service-icon svg { width: 24px; height: 24px; stroke: var(--gold); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .service-title { color: #fff; font-weight: 600; font-size: 1.125rem; margin-bottom: 0.75rem; }
+    .service-desc { color: #888; font-size: 0.875rem; line-height: 1.7; margin-bottom: 1.5rem; }
+    .service-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--gold); font-size: 0.875rem; font-weight: 500; text-decoration: none; transition: gap 0.2s; cursor: pointer; background: none; border: none; font-family: 'Inter', sans-serif; }
+    .service-link:hover { gap: 0.75rem; }
+    .service-link svg { width: 16px; height: 16px; stroke: var(--gold); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ── FLEET ── */
+    #fleet { padding: 6rem 0; background: #000; }
+    @media(min-width:768px){ #fleet{ padding: 8rem 0; } }
+    .fleet-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media(min-width:768px){ .fleet-grid{ grid-template-columns: repeat(3,1fr); } }
+    .fleet-card { background: var(--card); border: 1px solid var(--border); border-radius: 0.5rem; overflow: hidden; transition: border-color 0.3s, transform 0.3s; }
+    .fleet-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-4px); }
+    .fleet-img-wrap { position: relative; aspect-ratio: 16/9; overflow: hidden; }
+    .fleet-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .fleet-card:hover .fleet-img-wrap img { transform: scale(1.05); }
+    .fleet-badges { position: absolute; top: 12px; left: 12px; display: flex; gap: 8px; }
+    .badge-seats { padding: 4px 12px; border-radius: 9999px; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); font-size: 0.75rem; color: #fff; display: flex; align-items: center; gap: 6px; }
+    .badge-seats svg { width: 12px; height: 12px; stroke: #fff; fill: none; stroke-width: 2; }
+    .badge-cat { padding: 4px 12px; border-radius: 9999px; background: rgba(201,168,76,0.9); font-size: 0.75rem; color: #000; font-weight: 600; }
+    .fleet-body { padding: 1.5rem; }
+    .fleet-name-row { display: flex; align-items: center; gap: 8px; margin-bottom: 1rem; }
+    .fleet-name-row svg { width: 16px; height: 16px; stroke: var(--gold); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .fleet-name-row h3 { color: #fff; font-weight: 600; font-size: 1.125rem; }
+    .fleet-features { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.5rem; }
+    .fleet-feature { padding: 4px 10px; border-radius: 9999px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #888; font-size: 0.75rem; }
+    .btn-fleet-book { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 0.625rem 0; border-radius: 9999px; border: 1.5px solid var(--gold); color: var(--gold); font-weight: 600; font-size: 0.875rem; text-decoration: none; transition: background 0.3s, color 0.3s; background: transparent; cursor: pointer; font-family: 'Inter', sans-serif; }
+    .btn-fleet-book:hover { background: var(--gold); color: #000; }
+
+    /* ── WHY US ── */
+    #whyus { padding: 6rem 0; background: var(--bg); }
+    @media(min-width:768px){ #whyus{ padding: 8rem 0; } }
+    .whyus-grid { display: grid; grid-template-columns: 1fr; gap: 3rem; align-items: center; }
+    @media(min-width:1024px){ .whyus-grid{ grid-template-columns: 1fr 1fr; } }
+    .whyus-img-wrap { position: relative; }
+    .whyus-img-wrap .aspect-box { aspect-ratio: 4/3; border-radius: 0.75rem; overflow: hidden; }
+    .whyus-img-wrap .aspect-box img { width: 100%; height: 100%; object-fit: cover; }
+    .whyus-img-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.4), transparent); border-radius: 0.75rem; pointer-events: none; }
+    .whyus-badge { position: absolute; bottom: 1.5rem; left: 1.5rem; right: 1.5rem; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); border-radius: 0.75rem; padding: 1.25rem; border: 1px solid rgba(255,255,255,0.1); }
+    .whyus-badge-inner { display: flex; align-items: center; gap: 1rem; }
+    .avatar-stack { display: flex; }
+    .avatar-stack .av { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, rgba(201,168,76,0.8), rgba(201,168,76,0.4)); border: 2px solid #000; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; color: #000; margin-left: -12px; }
+    .avatar-stack .av:first-child { margin-left: 0; }
+    .stars-small { color: var(--gold); font-size: 0.875rem; }
+    .badge-clients { color: #fff; font-size: 0.75rem; margin-top: 2px; }
+    .reasons-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    @media(max-width:480px){ .reasons-grid{ grid-template-columns: 1fr; } }
+    .reason-card { padding: 1.5rem; background: var(--card); border-radius: 0.75rem; border: 1px solid var(--border); transition: border-color 0.3s, transform 0.3s; }
+    .reason-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-3px); }
+    .reason-icon { width: 48px; height: 48px; border-radius: 50%; background: rgba(201,168,76,0.1); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; }
+    .reason-icon svg { width: 20px; height: 20px; stroke: var(--gold); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .reason-title { color: #fff; font-weight: 600; font-size: 0.9375rem; margin-bottom: 0.5rem; }
+    .reason-desc { color: #888; font-size: 0.875rem; line-height: 1.65; }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { padding: 6rem 0; background: #000; }
+    @media(min-width:768px){ #testimonials{ padding: 8rem 0; } }
+    .rating-row { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 0.5rem; }
+    .stars-big { color: var(--gold); font-size: 1.25rem; }
+    .testimonials-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media(min-width:768px){ .testimonials-grid{ grid-template-columns: repeat(3,1fr); } }
+    .testimonial-card { background: var(--card); border: 1px solid var(--border); border-radius: 0.75rem; padding: 2rem; position: relative; transition: border-color 0.3s, transform 0.3s; }
+    .testimonial-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-4px); }
+    .quote-icon { position: absolute; top: 1.5rem; right: 1.5rem; opacity: 0.15; }
+    .quote-icon svg { width: 32px; height: 32px; fill: var(--gold); }
+    .t-stars { color: var(--gold); font-size: 0.875rem; margin-bottom: 1rem; }
+    .t-text { color: #ccc; font-size: 0.875rem; line-height: 1.75; font-style: italic; margin-bottom: 2rem; }
+    .t-author { display: flex; align-items: center; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08); }
+    .t-avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); display: flex; align-items: center; justify-content: center; font-size: 1.125rem; font-weight: 700; color: #000; flex-shrink: 0; }
+    .t-name { color: #fff; font-weight: 600; font-size: 0.875rem; }
+    .t-title-text { color: #666; font-size: 0.75rem; margin-top: 2px; }
+
+    /* ── CONTACT ── */
+    #contact { padding: 6rem 0; background: var(--bg); }
+    @media(min-width:768px){ #contact{ padding: 8rem 0; } }
+    .contact-grid { display: grid; grid-template-columns: 1fr; gap: 4rem; align-items: start; }
+    @media(min-width:1024px){ .contact-grid{ grid-template-columns: 1fr 1fr; } }
+    .contact-subtitle { color: #888; line-height: 1.7; margin-bottom: 2.5rem; }
+    .contact-items { display: flex; flex-direction: column; gap: 1.25rem; }
+    .contact-item { display: flex; align-items: flex-start; gap: 1.25rem; text-decoration: none; }
+    .contact-item-icon { width: 48px; height: 48px; border-radius: 50%; background: rgba(201,168,76,0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background 0.3s; }
+    .contact-item:hover .contact-item-icon { background: rgba(201,168,76,0.2); }
+    .contact-item-icon svg { width: 20px; height: 20px; stroke: var(--gold); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .contact-item-label { font-size: 0.65rem; color: #555; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
+    .contact-item-value { color: #fff; font-size: 0.875rem; line-height: 1.5; }
+    .contact-img-wrap { position: relative; border-radius: 1rem; overflow: hidden; }
+    .contact-img-wrap img { width: 100%; min-height: 400px; object-fit: cover; display: block; }
+    .contact-img-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.3) 50%, transparent 100%); }
+    .contact-img-cta { position: absolute; bottom: 0; left: 0; right: 0; padding: 2rem; }
+    .contact-img-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem; }
+    .contact-img-desc { color: #ccc; font-size: 0.875rem; margin-bottom: 1.5rem; }
+    .contact-img-btns { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+    /* ── QUOTE PAGE (hidden by default) ── */
+    #quote-page { display: none; min-height: 100vh; }
+    #quote-page.active { display: grid; }
+    #quote-page { grid-template-columns: 1fr 1fr; }
+    @media(max-width:1023px){ #quote-page{ grid-template-columns: 1fr; } }
+
+    .quote-left { position: relative; min-height: 100vh; }
+    @media(max-width:1023px){ .quote-left{ display: none; } }
+    .quote-left img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .quote-left-overlay { position: absolute; inset: 0; background: linear-gradient(to right, rgba(0,0,0,0.3), rgba(0,0,0,0.6)); }
+    .quote-left-content { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 3rem; }
+    .quote-right { background: var(--bg); display: flex; flex-direction: column; min-height: 100vh; overflow-y: auto; }
+    .quote-right-mobile-header { display: none; padding: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    @media(max-width:1023px){ .quote-right-mobile-header{ display: flex; justify-content: space-between; align-items: center; } }
+    .quote-form-area { flex: 1; padding: 2.5rem 3rem; }
+    @media(max-width:768px){ .quote-form-area{ padding: 1.5rem; } }
+
+    /* Steps indicator */
+    .steps-indicator { display: flex; align-items: center; margin-bottom: 2.5rem; }
+    .step-dot { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; transition: all 0.3s; }
+    .step-dot.done { background: var(--gold); color: #000; }
+    .step-dot.active { background: var(--gold); color: #000; box-shadow: 0 0 0 4px rgba(201,168,76,0.2); }
+    .step-dot.inactive { background: rgba(255,255,255,0.1); color: #555; }
+    .step-line { flex: 1; height: 1px; margin: 0 4px; transition: background 0.3s; }
+    .step-line.done { background: var(--gold); }
+    .step-line.inactive { background: rgba(255,255,255,0.1); }
+
+    /* Service selection cards */
+    .service-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    @media(max-width:480px){ .service-options{ grid-template-columns: 1fr; } }
+    .service-option { padding: 1.25rem; border-radius: 0.75rem; border: 1.5px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.02); cursor: pointer; transition: all 0.2s; text-align: left; font-family: 'Inter', sans-serif; }
+    .service-option:hover { border-color: rgba(255,255,255,0.25); }
+    .service-option.selected { border-color: var(--gold); background: rgba(201,168,76,0.1); }
+    .service-option-title { color: #fff; font-weight: 600; font-size: 0.875rem; margin-bottom: 0.25rem; }
+    .service-option-desc { color: #888; font-size: 0.75rem; }
+    .service-option.selected .service-option-title { color: var(--gold); }
+
+    /* Form fields */
+    .form-row { display: grid; gap: 1rem; margin-bottom: 1rem; }
+    .form-row.cols-2 { grid-template-columns: 1fr 1fr; }
+    .form-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+    @media(max-width:600px){ .form-row.cols-2, .form-row.cols-3 { grid-template-columns: 1fr; } }
+    .form-field { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-label { font-size: 0.7rem; color: #555; text-transform: uppercase; letter-spacing: 0.1em; }
+    .form-input { width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; padding: 12px 16px; color: #fff; font-size: 0.875rem; font-family: 'Inter', sans-serif; outline: none; transition: border-color 0.3s; }
+    .form-input:focus { border-color: rgba(201,168,76,0.5); }
+    .form-input::placeholder { color: #444; }
+    select.form-input option { background: #1a1a1a; }
+    textarea.form-input { resize: vertical; min-height: 90px; }
+
+    /* Review table */
+    .review-table { border-radius: 0.75rem; border: 1px solid rgba(255,255,255,0.1); overflow: hidden; }
+    .review-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 0.875rem 1.25rem; }
+    .review-row:nth-child(odd) { background: rgba(255,255,255,0.03); }
+    .review-key { font-size: 0.7rem; color: #555; text-transform: uppercase; letter-spacing: 0.08em; flex-shrink: 0; width: 100px; padding-top: 1px; }
+    .review-val { color: #fff; font-size: 0.875rem; text-align: right; }
+
+    /* Nav buttons */
+    .quote-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); }
+    .btn-back { display: inline-flex; align-items: center; gap: 0.5rem; background: none; border: none; color: #888; font-size: 0.875rem; cursor: pointer; font-family: 'Inter', sans-serif; transition: color 0.2s; }
+    .btn-back:hover { color: #fff; }
+    .btn-back svg, .btn-next svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Success screen */
+    .quote-success { display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 100vh; padding: 2rem; }
+    .quote-success.active { display: flex; }
+    .success-icon { width: 80px; height: 80px; border-radius: 50%; background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3); display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem; }
+    .success-icon svg { width: 36px; height: 36px; stroke: var(--gold); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ── FOOTER ── */
+    footer { background: #000; border-top: 1px solid rgba(255,255,255,0.1); }
+    .footer-inner { max-width: 1280px; margin: 0 auto; padding: 4rem 2.5rem; }
+    @media(max-width:768px){ .footer-inner{ padding: 3rem 1.5rem; } }
+    .footer-grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem; }
+    @media(min-width:768px){ .footer-grid{ grid-template-columns: repeat(2,1fr); } }
+    @media(min-width:1024px){ .footer-grid{ grid-template-columns: 1.5fr 1fr 1fr 1fr; } }
+    .footer-brand-desc { color: #888; font-size: 0.875rem; line-height: 1.7; margin-bottom: 1.5rem; }
+    .social-links { display: flex; gap: 0.75rem; }
+    .social-link { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; color: #888; text-decoration: none; transition: color 0.3s, border-color 0.3s; }
+    .social-link:hover { color: var(--gold); border-color: var(--gold); }
+    .social-link svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .footer-col-title { color: #fff; font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.25rem; }
+    .footer-links { display: flex; flex-direction: column; gap: 0.75rem; }
+    .footer-links button, .footer-links a { background: none; border: none; color: #888; font-size: 0.875rem; cursor: pointer; text-decoration: none; text-align: left; font-family: 'Inter', sans-serif; transition: color 0.2s; }
+    .footer-links button:hover, .footer-links a:hover { color: var(--gold); }
+    .footer-links p { color: #888; font-size: 0.875rem; }
+    .footer-contact-item { display: flex; align-items: flex-start; gap: 0.75rem; color: #888; font-size: 0.875rem; text-decoration: none; margin-bottom: 1rem; transition: color 0.2s; }
+    .footer-contact-item:hover { color: var(--gold); }
+    .footer-contact-item svg { width: 16px; height: 16px; stroke: var(--gold); fill: none; stroke-width: 1.5; flex-shrink: 0; margin-top: 2px; }
+    .footer-bottom { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+    @media(min-width:768px){ .footer-bottom{ flex-direction: row; justify-content: space-between; } }
+    .footer-bottom p { color: #555; font-size: 0.75rem; }
+    .footer-legal { display: flex; gap: 1.5rem; }
+    .footer-legal a { color: #555; font-size: 0.75rem; text-decoration: none; transition: color 0.2s; }
+    .footer-legal a:hover { color: var(--gold); }
+
+    /* ── MAIN SITE wrapper ── */
+    #main-site { display: block; }
+    #main-site.hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════ NAVBAR ═══════════ -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href__="#" class="logo" onclick="showHome(); return false;"><span>Luxe</span><span>Drive</span></a>
+      <div class="nav-links">
+        <button onclick="showHome(); scrollToSection('hero')">Home</button>
+        <button onclick="showHome(); setTimeout(()=>scrollToSection('services'),100)">Services</button>
+        <button onclick="showHome(); setTimeout(()=>scrollToSection('fleet'),100)">Fleet</button>
+        <button onclick="showHome(); setTimeout(()=>scrollToSection('testimonials'),100)">Testimonials</button>
+        <button onclick="showHome(); setTimeout(()=>scrollToSection('contact'),100)">Contact</button>
+      </div>
+      <div class="nav-cta">
+        <a href__="#" class="nav-quote" onclick="showQuote(); return false;">Get a Quote</a>
+        <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+          <svg id="icon-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu">
+      <button onclick="showHome();toggleMenu()">Home</button>
+      <button onclick="showHome();setTimeout(()=>scrollToSection('services'),100);toggleMenu()">Services</button>
+      <button onclick="showHome();setTimeout(()=>scrollToSection('fleet'),100);toggleMenu()">Fleet</button>
+      <button onclick="showHome();setTimeout(()=>scrollToSection('testimonials'),100);toggleMenu()">Testimonials</button>
+      <button onclick="showHome();setTimeout(()=>scrollToSection('contact'),100);toggleMenu()">Contact</button>
+      <a href__="#" class="mobile-cta" onclick="showQuote();toggleMenu();return false;">Get a Quote</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN SITE
+  ════════════════════════════════════════════ -->
+  <div id="main-site">
+
+    <!-- ── HERO ── -->
+    <section id="hero">
+      <div class="hero-bg">
+        <img src="https://media.base44.com/images/public/6a1d8a3d7965e99f51b37dec/373a3c6ba_generated_image.png" alt="Luxury chauffeur vehicle" />
+        <div class="hero-overlay-lr"></div>
+        <div class="hero-overlay-tb"></div>
+      </div>
+      <div class="hero-content">
+        <div class="container">
+          <div class="hero-text">
+            <div class="hero-badge">
+              <div class="hero-badge-dot"></div>
+              <span>Premium Chauffeur Services</span>
+            </div>
+            <h1 class="hero-title font-display">
+              Travel in<br />
+              <span class="italic-gold">Absolute Luxury</span>
+            </h1>
+            <p class="hero-desc">Experience unparalleled comfort with our professional chauffeur services. Immaculate vehicles, impeccably trained drivers, and a commitment to excellence on every journey.</p>
+            <div class="hero-btns">
+              <button class="btn-gold" onclick="showQuote()">
+                Get a Quote
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+              <button class="btn-outline" onclick="scrollToSection('services')">
+                Our Services
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="container">
+          <div class="stats-row">
+            <div><div class="stat-value">500+</div><div class="stat-label">Happy Clients</div></div>
+            <div><div class="stat-value">15+</div><div class="stat-label">Years Experience</div></div>
+            <div><div class="stat-value">24/7</div><div class="stat-label">Availability</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SERVICES ── -->
+    <section id="services">
+      <div class="container">
+        <div class="section-header fade-in">
+          <span class="section-label">What We Offer</span>
+          <h2 class="section-title font-display">Our Premium Services</h2>
+          <p class="section-subtitle">From airport transfers to wedding cars, we deliver exceptional chauffeur services tailored to your needs.</p>
+        </div>
+        <div class="services-grid">
+          <div class="service-card fade-in" style="transition-delay:0s">
+            <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21 4 19 4c-1 0-1.5.5-3.5 2.5L9 8 2.5 9.8a.7.7 0 0 0-.3 1.1l1.2 1.2 3.3-.7 2.7 3.7-3.3.7-.5 1.4a.7.7 0 0 0 .8.9l1.4-.3L10.5 20l1.2 1.2a.7.7 0 0 0 1.1-.3z"/></svg></div>
+            <h3 class="service-title">Airport Transfers</h3>
+            <p class="service-desc">Seamless airport pickups and drop-offs with real-time flight tracking. Start or end your journey in absolute comfort.</p>
+            <button class="service-link" onclick="showQuote()">Learn More <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          </div>
+          <div class="service-card fade-in" style="transition-delay:0.1s">
+            <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div>
+            <h3 class="service-title">Corporate Travel</h3>
+            <p class="service-desc">Professional executive transportation for business meetings, conferences, and corporate events. Impress your clients every time.</p>
+            <button class="service-link" onclick="showQuote()">Learn More <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          </div>
+          <div class="service-card fade-in" style="transition-delay:0.2s">
+            <div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <h3 class="service-title">Hourly Hire</h3>
+            <p class="service-desc">Flexible hourly chauffeur service at your disposal. Perfect for shopping trips, city tours, or multi-stop itineraries.</p>
+            <button class="service-link" onclick="showQuote()">Learn More <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          </div>
+          <div class="service-card fade-in" style="transition-delay:0.3s">
+            <div class="service-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+            <h3 class="service-title">Special Events</h3>
+            <p class="service-desc">Make your special occasions unforgettable. From galas to private parties, arrive in style and make a grand entrance.</p>
+            <button class="service-link" onclick="showQuote()">Learn More <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          </div>
+          <div class="service-card fade-in" style="transition-delay:0.4s">
+            <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <h3 class="service-title">Wedding Cars</h3>
+            <p class="service-desc">Elegant wedding transportation with immaculate vehicles and professionally dressed chauffeurs for your perfect day.</p>
+            <button class="service-link" onclick="showQuote()">Learn More <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          </div>
+          <div class="service-card fade-in" style="transition-delay:0.5s">
+            <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <h3 class="service-title">Long Distance</h3>
+            <p class="service-desc">Comfortable intercity travel across the country. Relax in luxury while our experienced chauffeurs handle the journey.</p>
+            <button class="service-link" onclick="showQuote()">Learn More <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FLEET ── -->
+    <section id="fleet">
+      <div class="container">
+        <div class="section-header fade-in">
+          <span class="section-label">Our Fleet</span>
+          <h2 class="section-title font-display">Immaculate Vehicles</h2>
+          <p class="section-subtitle">Travel in the finest luxury vehicles, maintained to the highest standards for your comfort and safety.</p>
+        </div>
+        <div class="fleet-grid">
+          <div class="fleet-card fade-in" style="transition-delay:0s">
+            <div class="fleet-img-wrap">
+              <img src="https://media.base44.com/images/public/6a1d8a3d7965e99f51b37dec/565637ccd_generated_image.png" alt="Mercedes S-Class" />
+              <div class="fleet-badges">
+                <span class="badge-seats"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>4 Seats</span>
+                <span class="badge-cat">Executive Sedan</span>
+              </div>
+            </div>
+            <div class="fleet-body">
+              <div class="fleet-name-row"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><h3>Mercedes S-Class</h3></div>
+              <div class="fleet-features"><span class="fleet-feature">WiFi</span><span class="fleet-feature">Climate Control</span><span class="fleet-feature">Premium Audio</span><span class="fleet-feature">Privacy Glass</span></div>
+              <button class="btn-fleet-book" onclick="showQuote()">Book This Vehicle</button>
+            </div>
+          </div>
+          <div class="fleet-card fade-in" style="transition-delay:0.15s">
+            <div class="fleet-img-wrap">
+              <img src="https://media.base44.com/images/public/6a1d8a3d7965e99f51b37dec/f861e3b7b_generated_image.png" alt="BMW 7 Series" />
+              <div class="fleet-badges">
+                <span class="badge-seats"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>4 Seats</span>
+                <span class="badge-cat">Executive Sedan</span>
+              </div>
+            </div>
+            <div class="fleet-body">
+              <div class="fleet-name-row"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><h3>BMW 7 Series</h3></div>
+              <div class="fleet-features"><span class="fleet-feature">WiFi</span><span class="fleet-feature">Climate Control</span><span class="fleet-feature">Panoramic Roof</span><span class="fleet-feature">Massaging Seats</span></div>
+              <button class="btn-fleet-book" onclick="showQuote()">Book This Vehicle</button>
+            </div>
+          </div>
+          <div class="fleet-card fade-in" style="transition-delay:0.3s">
+            <div class="fleet-img-wrap">
+              <img src="https://media.base44.com/images/public/6a1d8a3d7965e99f51b37dec/874c19f95_generated_image.png" alt="Range Rover Autobiography" />
+              <div class="fleet-badges">
+                <span class="badge-seats"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>7 Seats</span>
+                <span class="badge-cat">Luxury SUV</span>
+              </div>
+            </div>
+            <div class="fleet-body">
+              <div class="fleet-name-row"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><h3>Range Rover Autobiography</h3></div>
+              <div class="fleet-features"><span class="fleet-feature">WiFi</span><span class="fleet-feature">4-Zone Climate</span><span class="fleet-feature">Premium Audio</span><span class="fleet-feature">Extended Legroom</span></div>
+              <button class="btn-fleet-book" onclick="showQuote()">Book This Vehicle</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── WHY US ── -->
+    <section id="whyus">
+      <div class="container">
+        <div class="section-header fade-in">
+          <span class="section-label">Why Choose Us</span>
+          <h2 class="section-title font-display">The LuxeDrive Difference</h2>
+          <p class="section-subtitle" style="max-width:700px;">We are not just a transport service. We are your partner in creating exceptional travel experiences.</p>
+        </div>
+        <div class="whyus-grid">
+          <div class="whyus-img-wrap fade-in-left">
+            <div class="aspect-box">
+              <img src="https://media.base44.com/images/public/6a1d8a3d7965e99f51b37dec/8231f402f_generated_image.png" alt="Professional chauffeur service" />
+              <div class="whyus-img-overlay"></div>
+            </div>
+            <div class="whyus-badge">
+              <div class="whyus-badge-inner">
+                <div class="avatar-stack"><div class="av">A</div><div class="av">B</div><div class="av">C</div><div class="av">D</div></div>
+                <div><div class="stars-small">★★★★★</div><p class="badge-clients">Trusted by 500+ clients worldwide</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="reasons-grid fade-in-right">
+            <div class="reason-card">
+              <div class="reason-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+              <h3 class="reason-title">Professional Chauffeurs</h3>
+              <p class="reason-desc">Our drivers are meticulously trained, licensed professionals with years of experience. Courteous, discreet, and always impeccably presented.</p>
+            </div>
+            <div class="reason-card">
+              <div class="reason-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+              <h3 class="reason-title">On-Time Guarantee</h3>
+              <p class="reason-desc">We understand time is your most valuable asset. Our advanced scheduling ensures you are never left waiting.</p>
+            </div>
+            <div class="reason-card">
+              <div class="reason-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+              <h3 class="reason-title">Premium Vehicles</h3>
+              <p class="reason-desc">Every vehicle is maintained to showroom standards. Immaculate interiors, pristine exteriors, every single time.</p>
+            </div>
+            <div class="reason-card">
+              <div class="reason-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.37 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+              <h3 class="reason-title">24/7 Availability</h3>
+              <p class="reason-desc">Day or night, weekday or weekend, our service is always available. Book anytime with our responsive team.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TESTIMONIALS ── -->
+    <section id="testimonials">
+      <div class="container">
+        <div class="section-header fade-in">
+          <span class="section-label">Testimonials</span>
+          <h2 class="section-title font-display">What Our Clients Say</h2>
+          <div class="rating-row"><div class="stars-big">★★★★★</div><span style="color:#fff;font-weight:700;">5.0</span><span style="color:#888;font-size:0.875rem;">Average Rating</span></div>
+        </div>
+        <div class="testimonials-grid">
+          <div class="testimonial-card fade-in" style="transition-delay:0s">
+            <div class="quote-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1zm12 0c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg></div>
+            <div class="t-stars">★★★★★</div>
+            <p class="t-text">"LuxeDrive has been our corporate travel partner for three years. Their punctuality and professionalism are unmatched. Every vehicle is immaculate, and the chauffeurs are impeccably trained."</p>
+            <div class="t-author"><div class="t-avatar">J</div><div><p class="t-name">James Whitfield</p><p class="t-title-text">CEO, Whitfield Holdings</p></div></div>
+          </div>
+          <div class="testimonial-card fade-in" style="transition-delay:0.15s">
+            <div class="quote-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1zm12 0c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg></div>
+            <div class="t-stars">★★★★★</div>
+            <p class="t-text">"I've used luxury car services around the world, and LuxeDrive is genuinely in a class of its own. The attention to detail, the comfort, the absolute reliability — exceptional from start to finish."</p>
+            <div class="t-author"><div class="t-avatar">S</div><div><p class="t-name">Sarah Montgomery</p><p class="t-title-text">Director, Apex Ventures</p></div></div>
+          </div>
+          <div class="testimonial-card fade-in" style="transition-delay:0.3s">
+            <div class="quote-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1zm12 0c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg></div>
+            <div class="t-stars">★★★★★</div>
+            <p class="t-text">"From our wedding day transfers to regular airport runs, LuxeDrive has never let us down. Booking is seamless, the cars are stunning, and every driver has been a consummate professional."</p>
+            <div class="t-author"><div class="t-avatar">R</div><div><p class="t-name">Richard Elton</p><p class="t-title-text">Partner, Elton &amp; Associates</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CONTACT ── -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="fade-in">
+            <span class="section-label">Get in Touch</span>
+            <h2 class="section-title font-display" style="text-align:left;margin-bottom:1.5rem;">Ready to Experience<br />Luxury?</h2>
+            <p class="contact-subtitle">Contact us today for a personalized quote. Our team is available 24/7 to assist with your chauffeur service needs.</p>
+            <div class="contact-items">
+              <a href__="tel:+15551234567" class="contact-item">
+                <div class="contact-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.37 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+                <div><p class="contact-item-label">Phone</p><p class="contact-item-value">+1 (555) 123-4567</p></div>
+              </a>
+              <a href__="mailto:info@luxedrive.com" class="contact-item">
+                <div class="contact-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+                <div><p class="contact-item-label">Email</p><p class="contact-item-value">info@luxedrive.com</p></div>
+              </a>
+              <div class="contact-item">
+                <div class="contact-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                <div><p class="contact-item-label">Address</p><p class="contact-item-value">123 Luxury Avenue, Suite 500<br />New York, NY 10001</p></div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                <div><p class="contact-item-label">Business Hours</p><p class="contact-item-value">Available 24/7, 365 Days</p></div>
+              </div>
+            </div>
+            <button class="btn-gold" style="margin-top:2.5rem;" onclick="showQuote()">
+              Get a Free Quote
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+          <div class="contact-img-wrap fade-in-right">
+            <img src="https://media.base44.com/images/public/6a1d8a3d7965e99f51b37dec/373a3c6ba_generated_image.png" alt="Luxury travel experience" />
+            <div class="contact-img-overlay"></div>
+            <div class="contact-img-cta">
+              <h3 class="contact-img-title font-display">Book Your Journey Today</h3>
+              <p class="contact-img-desc">Whether it's an airport transfer, corporate event, or special occasion, our team is ready.</p>
+              <div class="contact-img-btns">
+                <button class="btn-gold" style="font-size:0.8125rem;padding:0.625rem 1.25rem;" onclick="showQuote()">Get a Free Quote</button>
+                <a href__="tel:+15551234567" class="btn-outline" style="font-size:0.8125rem;padding:0.625rem 1.25rem;border-color:rgba(255,255,255,0.4);">Call Us Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div>
+            <a href__="#" class="logo" style="display:inline-flex;margin-bottom:1rem;" onclick="showHome();window.scrollTo(0,0);return false;"><span>Luxe</span><span>Drive</span></a>
+            <p class="footer-brand-desc">Premier chauffeur services delivering luxury transportation with professionalism and discretion.</p>
+            <div class="social-links">
+              <a href__="#" class="social-link"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+              <a href__="#" class="social-link"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+              <a href__="#" class="social-link"><svg viewBox="0 0 24 24"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg></a>
+            </div>
+          </div>
+          <div>
+            <h4 class="footer-col-title">Quick Links</h4>
+            <div class="footer-links">
+              <button onclick="showHome();setTimeout(()=>scrollToSection('services'),100)">Services</button>
+              <button onclick="showHome();setTimeout(()=>scrollToSection('fleet'),100)">Fleet</button>
+              <button onclick="showHome();setTimeout(()=>scrollToSection('testimonials'),100)">Testimonials</button>
+              <button onclick="showHome();setTimeout(()=>scrollToSection('contact'),100)">Contact</button>
+              <button onclick="showQuote()">Get a Quote</button>
+            </div>
+          </div>
+          <div>
+            <h4 class="footer-col-title">Services</h4>
+            <div class="footer-links">
+              <p>Airport Transfers</p><p>Corporate Travel</p><p>Special Events</p><p>Wedding Cars</p><p>Hourly Hire</p><p>Long Distance</p>
+            </div>
+          </div>
+          <div>
+            <h4 class="footer-col-title">Contact</h4>
+            <a href__="tel:+15551234567" class="footer-contact-item"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.37 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+1 (555) 123-4567</a>
+            <a href__="mailto:info@luxedrive.com" class="footer-contact-item"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>info@luxedrive.com</a>
+            <div class="footer-contact-item"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>123 Luxury Avenue, Suite 500<br />New York, NY 10001</span></div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 LuxeDrive. All rights reserved.</p>
+          <div class="footer-legal"><a href__="#">Privacy Policy</a><a href__="#">Terms of Service</a></div>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- end #main-site -->
+
+  <!-- ═══════════════════════════════════════════
+       QUOTE PAGE (multi-step, full-screen)
+  ════════════════════════════════════════════ -->
+  <div id="quote-page">
+    <!-- Left panel -->
+    <div class="quote-left">
+      <img src="https://media.base44.com/images/public/6a1d8a3d7965e99f51b37dec/373a3c6ba_generated_image.png" alt="Luxury vehicle" />
+      <div class="quote-left-overlay"></div>
+      <div class="quote-left-content">
+        <a href__="#" class="logo" onclick="showHome();return false;"><span>Luxe</span><span>Drive</span></a>
+        <div>
+          <span class="section-label">Get a Quote</span>
+          <h1 class="font-display" style="font-size:clamp(2.5rem,5vw,3.5rem);font-weight:700;color:#fff;line-height:1.1;margin-bottom:1rem;">Begin Your<br /><span style="color:var(--gold);font-style:italic;">Luxury Journey</span></h1>
+          <p style="color:#ccc;max-width:340px;line-height:1.7;">Tell us about your needs and we'll craft a personalized chauffeur experience tailored to you.</p>
+        </div>
+        <div style="display:flex;gap:2rem;">
+          <div><div class="stat-value">500+</div><div class="stat-label">Happy Clients</div></div>
+          <div><div class="stat-value">15+</div><div class="stat-label">Years Experience</div></div>
+          <div><div class="stat-value">24/7</div><div class="stat-label">Availability</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right panel -->
+    <div class="quote-right">
+      <!-- Mobile header -->
+      <div class="quote-right-mobile-header">
+        <a href__="#" class="logo" onclick="showHome();return false;"><span>Luxe</span><span>Drive</span></a>
+      </div>
+
+      <!-- Success screen -->
+      <div class="quote-success" id="quote-success">
+        <div>
+          <div class="success-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <h2 class="font-display" style="font-size:2.5rem;font-weight:700;color:#fff;margin-bottom:1rem;">Request Received</h2>
+          <p style="color:#888;line-height:1.7;margin-bottom:2.5rem;max-width:380px;margin-left:auto;margin-right:auto;">Thank you! We've received your quote request and will be in touch within 24 hours to confirm your booking.</p>
+          <button class="btn-gold" onclick="showHome()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            Return Home
+          </button>
+        </div>
+      </div>
+
+      <!-- Form area -->
+      <div class="quote-form-area" id="quote-form-area">
+        <!-- Steps indicator -->
+        <div class="steps-indicator" id="steps-indicator">
+          <!-- Rendered by JS -->
+        </div>
+
+        <p style="font-size:0.7rem;color:#555;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.25rem;" id="step-counter"></p>
+        <h2 class="font-display" style="font-size:clamp(1.5rem,3vw,2rem);font-weight:700;color:#fff;margin-bottom:2rem;" id="step-title"></h2>
+
+        <!-- Step content -->
+        <div id="step-content"></div>
+
+        <!-- Navigation -->
+        <div class="quote-nav">
+          <button class="btn-back" id="btn-back" onclick="quoteBack()">
+            <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            <span id="back-label">Home</span>
+          </button>
+          <button class="btn-gold" id="btn-next" onclick="quoteNext()">
+            <span id="next-label">Continue</span>
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ── State ──
+    const STEPS = ['Service Type', 'Journey Details', 'Your Details', 'Review & Submit'];
+    let currentStep = 0;
+    const formData = { service: '', pickup: '', dropoff: '', date: '', time: '', passengers: '1', notes: '', name: '', email: '', phone: '' };
+
+    // ── Page switching ──
+    function showHome() {
+      document.getElementById('main-site').classList.remove('hidden');
+      document.getElementById('quote-page').classList.remove('active');
+      document.getElementById('quote-success').classList.remove('active');
+      document.getElementById('quote-form-area').style.display = 'block';
+      window.scrollTo(0, 0);
+      currentStep = 0;
+    }
+    function showQuote() {
+      document.getElementById('main-site').classList.add('hidden');
+      document.getElementById('quote-page').classList.add('active');
+      document.getElementById('quote-success').classList.remove('active');
+      document.getElementById('quote-form-area').style.display = 'block';
+      window.scrollTo(0, 0);
+      currentStep = 0;
+      renderStep();
+    }
+
+    // ── Scroll ──
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ── Navbar ──
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+    });
+    function toggleMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const im = document.getElementById('icon-menu');
+      const ic = document.getElementById('icon-close');
+      const open = menu.classList.toggle('open');
+      im.style.display = open ? 'none' : 'block';
+      ic.style.display = open ? 'block' : 'none';
+    }
+
+    // ── Fade-in observer ──
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right').forEach(el => observer.observe(el));
+
+    // ── Quote logic ──
+    function renderStepsIndicator() {
+      const container = document.getElementById('steps-indicator');
+      let html = '';
+      STEPS.forEach((s, i) => {
+        const dotClass = i < currentStep ? 'done' : i === currentStep ? 'active' : 'inactive';
+        const label = i < currentStep ? '✓' : (i + 1);
+        html += `<div class="step-dot ${dotClass}">${label}</div>`;
+        if (i < STEPS.length - 1) {
+          html += `<div class="step-line ${i < currentStep ? 'done' : 'inactive'}"></div>`;
+        }
+      });
+      container.innerHTML = html;
+    }
+
+    function renderStep() {
+      renderStepsIndicator();
+      document.getElementById('step-counter').textContent = `Step ${currentStep + 1} of ${STEPS.length}`;
+      document.getElementById('step-title').textContent = STEPS[currentStep];
+      document.getElementById('back-label').textContent = currentStep === 0 ? 'Home' : 'Back';
+      document.getElementById('next-label').textContent = currentStep === STEPS.length - 1 ? 'Submit Request' : 'Continue';
+      const content = document.getElementById('step-content');
+
+      if (currentStep === 0) {
+        const opts = [
+          { id: 'airport', label: 'Airport Transfer', desc: 'Pickup or drop-off at airport' },
+          { id: 'corporate', label: 'Corporate Travel', desc: 'Business meetings & events' },
+          { id: 'events', label: 'Special Events', desc: 'Galas, parties & celebrations' },
+          { id: 'wedding', label: 'Wedding Cars', desc: 'Your perfect day transport' },
+          { id: 'hourly', label: 'Hourly Hire', desc: 'Flexible on-demand service' },
+          { id: 'longdistance', label: 'Long Distance', desc: 'Intercity travel in comfort' },
+        ];
+        content.innerHTML = `
+          <p style="color:#888;font-size:0.875rem;margin-bottom:1.5rem;">Select the type of service you require</p>
+          <div class="service-options">
+            ${opts.map(o => `
+              <button class="service-option ${formData.service === o.label ? 'selected' : ''}" onclick="selectService('${o.label}', this)">
+                <div class="service-option-title">${o.label}</div>
+                <div class="service-option-desc">${o.desc}</div>
+              </button>
+            `).join('')}
+          </div>`;
+      } else if (currentStep === 1) {
+        content.innerHTML = `
+          <p style="color:#888;font-size:0.875rem;margin-bottom:1.5rem;">Provide your journey details</p>
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label">Pickup Location *</label>
+              <input class="form-input" type="text" placeholder="Address, airport, hotel..." value="${formData.pickup}" oninput="formData.pickup=this.value" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label">Dropoff Location</label>
+              <input class="form-input" type="text" placeholder="Destination address (optional)" value="${formData.dropoff}" oninput="formData.dropoff=this.value" />
+            </div>
+          </div>
+          <div class="form-row cols-2">
+            <div class="form-field">
+              <label class="form-label">Date *</label>
+              <input class="form-input" type="date" value="${formData.date}" oninput="formData.date=this.value" />
+            </div>
+            <div class="form-field">
+              <label class="form-label">Time *</label>
+              <input class="form-input" type="time" value="${formData.time}" oninput="formData.time=this.value" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label">Passengers</label>
+              <select class="form-input" oninput="formData.passengers=this.value">
+                ${[1,2,3,4,5,6,7].map(n => `<option value="${n}" ${formData.passengers==n?'selected':''}>${n} Passenger${n>1?'s':''}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label">Special Requests / Notes</label>
+              <textarea class="form-input" placeholder="Any special requirements or preferences..." oninput="formData.notes=this.value">${formData.notes}</textarea>
+            </div>
+          </div>`;
+      } else if (currentStep === 2) {
+        content.innerHTML = `
+          <p style="color:#888;font-size:0.875rem;margin-bottom:1.5rem;">We'll use these details to confirm your booking</p>
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label">Full Name *</label>
+              <input class="form-input" type="text" placeholder="Your full name" value="${formData.name}" oninput="formData.name=this.value" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label">Email Address *</label>
+              <input class="form-input" type="email" placeholder="you@example.com" value="${formData.email}" oninput="formData.email=this.value" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label">Phone Number *</label>
+              <input class="form-input" type="tel" placeholder="+1 (555) 000-0000" value="${formData.phone}" oninput="formData.phone=this.value" />
+            </div>
+          </div>`;
+      } else if (currentStep === 3) {
+        const rows = [
+          ['Service', formData.service],
+          ['Pickup', formData.pickup],
+          ['Dropoff', formData.dropoff || '—'],
+          ['Date', formData.date],
+          ['Time', formData.time],
+          ['Passengers', formData.passengers],
+          ['Name', formData.name],
+          ['Email', formData.email],
+          ['Phone', formData.phone],
+          ...(formData.notes ? [['Notes', formData.notes]] : []),
+        ];
+        content.innerHTML = `
+          <p style="color:#888;font-size:0.875rem;margin-bottom:1.5rem;">Please review your details before submitting</p>
+          <div class="review-table">
+            ${rows.map(([k,v]) => `<div class="review-row"><span class="review-key">${k}</span><span class="review-val">${v}</span></div>`).join('')}
+          </div>`;
+      }
+    }
+
+    function selectService(label, el) {
+      formData.service = label;
+      document.querySelectorAll('.service-option').forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    function canProceed() {
+      if (currentStep === 0) return !!formData.service;
+      if (currentStep === 1) return formData.pickup && formData.date && formData.time;
+      if (currentStep === 2) return formData.name && formData.email && formData.phone;
+      return true;
+    }
+
+    function quoteNext() {
+      if (!canProceed()) {
+        const btn = document.getElementById('btn-next');
+        btn.style.background = '#a00';
+        btn.style.color = '#fff';
+        setTimeout(() => { btn.style.background = ''; btn.style.color = ''; }, 600);
+        return;
+      }
+      if (currentStep < STEPS.length - 1) {
+        currentStep++;
+        renderStep();
+        document.querySelector('.quote-right').scrollTop = 0;
+      } else {
+        // Submit
+        document.getElementById('quote-form-area').style.display = 'none';
+        document.getElementById('quote-success').classList.add('active');
+      }
+    }
+
+    function quoteBack() {
+      if (currentStep === 0) { showHome(); return; }
+      currentStep--;
+      renderStep();
+    }
+  </script>
+</body>
+</html>
